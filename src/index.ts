@@ -8,7 +8,7 @@ import userRouter from './routes/user.routes';
 import videoRouter from './routes/video.routes';
 import cartRouter from './routes/cart.routes';
 import paymentRouter from './routes/payment.routes';
-import watchlistRouter from './routes/watchlist.routes'; // 1. Import
+import watchlistRouter from './routes/watchlist.routes';
 
 dotenv.config();
 connectDB();
@@ -16,7 +16,10 @@ connectDB();
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
+app.use(cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true 
+}));
 app.use(express.json());
 app.use(cookieParser());
 
@@ -24,7 +27,7 @@ app.use('/api/v1/users', userRouter);
 app.use('/api/v1/videos', videoRouter);
 app.use('/api/v1/cart', cartRouter);
 app.use('/api/v1/payment', paymentRouter);
-app.use('/api/v1/watchlist', watchlistRouter); // 2. Use
+app.use('/api/v1/watchlist', watchlistRouter);
 
 app.listen(PORT, () => {
   console.log(`🚀 Server is running on http://localhost:${PORT}`);
